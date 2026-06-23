@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crimson Police - نظام عسكري الأسبوع</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        body{font-family:'Inter','Segoe UI',sans-serif;background:#0a0a1a;min-height:100vh;padding:20px;position:relative;overflow-x:hidden}
+        body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse at 20% 50%,rgba(180,20,30,0.4) 0%,transparent 60%),radial-gradient(ellipse at 80% 50%,rgba(200,30,40,0.3) 0%,transparent 60%),radial-gradient(ellipse at 50% 100%,rgba(139,0,0,0.2) 0%,transparent 50%);animation:bgPulse 8s ease-in-out infinite alternate;z-index:0}
+        @keyframes bgPulse{0%{opacity:0.7}100%{opacity:1}}
+        body::after{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background-image:radial-gradient(2px 2px at 10% 20%,rgba(255,50,50,0.1),transparent),radial-gradient(2px 2px at 30% 60%,rgba(255,50,50,0.08),transparent),radial-gradient(2px 2px at 50% 10%,rgba(255,50,50,0.12),transparent),radial-gradient(2px 2px at 70% 80%,rgba(255,50,50,0.06),transparent),radial-gradient(2px 2px at 90% 30%,rgba(255,50,50,0.1),transparent);background-size:200px 200px;animation:particles 20s linear infinite;z-index:0;pointer-events:none}
+        @keyframes particles{0%{transform:translate(0,0)}100%{transform:translate(-50px,-50px)}}
+        *{position:relative;z-index:1}
+        .navbar{background:rgba(180,20,30,0.08);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(180,20,30,0.15);padding:15px 30px;border-radius:24px;margin-bottom:30px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;box-shadow:0 8px 32px rgba(0,0,0,0.4),inset 0 1px 0 rgba(255,50,50,0.05)}
+        .navbar h1{background:linear-gradient(135deg,#ff4444,#cc0000,#ff2222);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:1.5rem;font-weight:800;letter-spacing:-0.5px}
+        .navbar h1 i{margin-left:10px;background:linear-gradient(135deg,#ffd700,#ffaa00);-webkit-background-clip:text;background-clip:text;color:transparent}
+        .user-info{display:flex;gap:15px;align-items:center}
+        .user-info span{color:rgba(255,255,255,0.8);font-weight:500;font-size:14px}
+        .user-info span i{margin-left:8px;color:#ff4444}
+        .btn-logout{background:rgba(200,30,40,0.15);border:1px solid rgba(200,30,40,0.2);color:#ff6b6b;padding:8px 20px;border-radius:12px;cursor:pointer;transition:all .3s ease;font-family:inherit;font-size:13px;font-weight:500}
+        .btn-logout i{margin-left:6px}
+        .btn-logout:hover{background:rgba(200,30,40,0.3);transform:scale(1.03);box-shadow:0 4px 20px rgba(200,30,40,0.15)}
+        .btn-admin-login{background:rgba(255,68,68,0.1);border:1px solid rgba(255,68,68,0.15);color:#ff8888;padding:8px 20px;border-radius:12px;cursor:pointer;transition:all .3s ease;font-family:inherit;font-size:13px;font-weight:500}
+        .btn-admin-login i{margin-left:6px}
+        .btn-admin-login:hover{background:rgba(255,68,68,0.2);transform:scale(1.03);box-shadow:0 4px 20px rgba(255,68,68,0.1)}
+        .nav-buttons{display:flex;gap:8px;flex-wrap:wrap}
+        .nav-btn{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.05);color:rgba(255,255,255,0.5);padding:10px 22px;border-radius:14px;cursor:pointer;font-size:14px;font-weight:500;transition:all .3s ease;font-family:inherit}
+        .nav-btn i{margin-left:8px}
+        .nav-btn:hover{background:rgba(255,68,68,0.1);color:#fff;transform:translateY(-2px);box-shadow:0 4px 20px rgba(255,68,68,0.05);border-color:rgba(255,68,68,0.15)}
+        .nav-btn.active{background:linear-gradient(135deg,rgba(255,68,68,0.2),rgba(200,30,40,0.15));color:#fff;border:1px solid rgba(255,68,68,0.2);box-shadow:0 4px 20px rgba(255,68,68,0.08)}
+        .container{max-width:1400px;margin:auto}
+        .card{background:rgba(255,255,255,0.03);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.05);border-radius:24px;padding:30px;margin-bottom:25px;box-shadow:0 8px 32px rgba(0,0,0,0.3);transition:all .4s ease}
+        .card:hover{transform:translateY(-2px);box-shadow:0 12px 48px rgba(0,0,0,0.4);border-color:rgba(255,68,68,0.1)}
+        .card h2{color:#ff8888;border-right:3px solid #ff4444;padding-right:15px;margin-bottom:25px;font-size:1.2rem;font-weight:700;letter-spacing:-0.3px}
+        .card h2 i{margin-left:10px;color:#ff4444}
+        .form-group{margin-bottom:20px}
+        .form-group label i{margin-left:6px;color:#ff4444}
+        input,select{width:100%;padding:14px 18px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);border-radius:14px;color:#fff;font-size:14px;font-family:inherit;transition:all .3s ease;text-align:right}
+        input::placeholder{color:rgba(255,255,255,0.2)}
+        input:focus,select:focus{outline:0;border-color:#ff4444;box-shadow:0 0 0 4px rgba(255,68,68,0.08);background:rgba(255,255,255,0.06)}
+        select option{background:#1a1a2e;color:#fff}
+        button{background:linear-gradient(135deg,#cc0000,#aa0000);color:#fff;border:none;padding:14px 30px;border-radius:14px;cursor:pointer;font-size:14px;font-weight:600;transition:all .3s ease;font-family:inherit}
+        button i{margin-left:8px}
+        button:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(204,0,0,0.3)}
+        .danger-btn{background:linear-gradient(135deg,#ef4444,#dc2626)}
+        .danger-btn:hover{box-shadow:0 8px 30px rgba(239,68,68,0.25)}
+        .warning-btn{background:linear-gradient(135deg,#f59e0b,#d97706)}
+        .warning-btn:hover{box-shadow:0 8px 30px rgba(245,158,11,0.25)}
+        .edit-btn{background:linear-gradient(135deg,#10b981,#059669)}
+        .edit-btn:hover{box-shadow:0 8px 30px rgba(16,185,129,0.25)}
+        .complete-btn{background:linear-gradient(135deg,#34d399,#10b981)}
+        .complete-btn:hover{box-shadow:0 8px 30px rgba(52,211,153,0.25)}
+        .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:30px}
+        .stat-card{background:rgba(255,255,255,0.03);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.05);padding:25px;border-radius:20px;text-align:center;transition:all .3s ease}
+        .stat-card i{font-size:2rem;margin-bottom:8px;display:block;background:linear-gradient(135deg,#ff4444,#cc0000);-webkit-background-clip:text;background-clip:text;color:transparent}
+        .stat-card:hover{transform:scale(1.03);border-color:rgba(255,68,68,0.12);box-shadow:0 4px 24px rgba(255,68,68,0.05)}
+        .stat-card h3{font-size:2.5rem;background:linear-gradient(135deg,#ff4444,#cc0000);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
+        .stat-card p{color:rgba(255,255,255,0.4);margin-top:5px;font-size:.85rem;font-weight:500}
+        .table-container{overflow-x:auto;border-radius:16px}
+        table{width:100%;border-collapse:collapse}
+        th,td{padding:14px;text-align:right;border-bottom:1px solid rgba(255,255,255,0.03);color:rgba(255,255,255,0.8);font-size:14px}
+        th{background:rgba(255,68,68,0.06);color:#ff8888;font-weight:600;font-size:.75rem;text-transform:uppercase;letter-spacing:.5px}
+        th i{margin-left:6px}
+        th:first-child{border-radius:0 12px 0 0}
+        th:last-child{border-radius:12px 0 0 0}
+        tr:hover td{background:rgba(255,255,255,0.015)}
+        .code-box{background:rgba(255,68,68,0.06);padding:6px 14px;border-radius:10px;font-family:monospace;font-size:13px;color:#ff8888;display:inline-block;border:1px solid rgba(255,68,68,0.08)}
+        .code-box i{margin-left:6px}
+        .hidden{display:none}
+        .small-btn{padding:6px 14px;font-size:11px;margin:2px;border-radius:10px;cursor:pointer;transition:all .3s ease;font-family:inherit;font-weight:600;border:none;color:#fff}
+        .small-btn i{margin-left:4px}
+        .small-btn:hover{transform:scale(1.05)}
+        .login-modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);backdrop-filter:blur(12px);display:none;justify-content:center;align-items:center;z-index:3000}
+        .login-modal-content{background:rgba(255,255,255,0.04);backdrop-filter:blur(24px);border:1px solid rgba(255,68,68,0.1);border-radius:28px;padding:45px;max-width:420px;width:90%;box-shadow:0 8px 40px rgba(0,0,0,0.5);text-align:center}
+        .login-modal-content h2{background:linear-gradient(135deg,#ff4444,#cc0000);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:30px;font-size:1.8rem;font-weight:800}
+        .login-modal-content h2 i{margin-left:10px}
+        .login-modal-content input{margin-bottom:15px}
+        .login-modal-content button{width:100%}
+        .btn-close-modal{background:rgba(255,255,255,0.04);color:rgba(255,255,255,0.5);margin-top:10px}
+        .btn-close-modal:hover{background:rgba(255,255,255,0.08);box-shadow:none;transform:none}
+        .soldier-login-btn{position:fixed;bottom:30px;right:30px;background:rgba(255,255,255,0.04);backdrop-filter:blur(16px);border:1px solid rgba(255,68,68,0.08);color:rgba(255,255,255,0.7);padding:14px 28px;border-radius:18px;cursor:pointer;z-index:999;font-family:inherit;font-size:14px;font-weight:500;transition:all .3s ease}
+        .soldier-login-btn i{margin-left:8px}
+        .soldier-login-btn:hover{background:rgba(255,68,68,0.1);transform:translateY(-3px);box-shadow:0 8px 30px rgba(255,68,68,0.05);border-color:rgba(255,68,68,0.12);color:#fff}
+        .edit-modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);backdrop-filter:blur(12px);display:none;justify-content:center;align-items:center;z-index:2000}
+        .edit-modal-content{background:rgba(255,255,255,0.04);backdrop-filter:blur(24px);border:1px solid rgba(255,68,68,0.1);border-radius:28px;padding:35px;max-width:450px;width:90%;box-shadow:0 8px 40px rgba(0,0,0,0.5)}
+        .edit-modal-content h3{color:#ff8888;font-size:1.4rem;margin-bottom:25px;text-align:center;font-weight:700}
+        .edit-modal-content h3 i{margin-left:10px;color:#ff4444}
+        .edit-modal-content .form-group{margin-bottom:20px}
+        .edit-modal-content label{color:rgba(255,255,255,0.4);font-size:13px;display:block;margin-bottom:6px;font-weight:500}
+        .edit-modal-content label i{margin-left:6px;color:#ff4444}
+        .edit-modal-content .btn-group{display:flex;gap:10px;margin-top:10px}
+        .edit-modal-content .btn-group button{flex:1}
+        .btn-cancel{background:rgba(255,255,255,0.04);color:rgba(255,255,255,0.5)}
+        .btn-cancel:hover{background:rgba(255,255,255,0.08);box-shadow:none;transform:none}
+        .progress-bar{width:100%;height:6px;background:rgba(255,255,255,0.04);border-radius:10px;overflow:hidden;margin-top:5px}
+        .progress-fill{height:100%;border-radius:10px;transition:width .5s ease}
+        .weekly-card{background:rgba(255,255,255,0.02);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.04);border-radius:20px;padding:20px 25px;margin-bottom:15px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;transition:all .3s ease}
+        .weekly-card:hover{transform:translateX(5px);border-color:rgba(255,68,68,0.1);background:rgba(255,255,255,0.04)}
+        .weekly-card .rank{font-size:1.5rem;font-weight:900;min-width:50px;color:#ff8888}
+        .weekly-card .rank.gold{color:#fbbf24}
+        .weekly-card .rank.silver{color:#9ca3af}
+        .weekly-card .rank.bronze{color:#d97706}
+        .weekly-card .info{flex:1;display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+        .weekly-card .info .name{color:#fff;font-weight:700;font-size:1.05rem}
+        .weekly-card .info .rank-text{color:rgba(255,255,255,0.3);font-size:.8rem}
+        .weekly-card .stats{display:flex;gap:25px;flex-wrap:wrap;align-items:center}
+        .weekly-card .stats .stat-item{text-align:center}
+        .weekly-card .stats .stat-item .number{color:#fff;font-weight:700;font-size:1.1rem}
+        .weekly-card .stats .stat-item .label{color:rgba(255,255,255,0.3);font-size:.7rem;text-transform:uppercase;letter-spacing:.3px}
+        .weekly-card .stats .stat-item .label i{margin-left:4px}
+        .weekly-card .stats .percent{font-weight:900;font-size:1.2rem;min-width:60px;text-align:right}
+        .champion-card{background:linear-gradient(135deg,rgba(255,215,0,0.08),rgba(255,68,68,0.05));border:2px solid rgba(255,215,0,0.2);border-radius:24px;padding:25px 30px;margin-bottom:25px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;box-shadow:0 8px 32px rgba(255,215,0,0.05)}
+        .champion-card .champion-info{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+        .champion-card .champion-info .crown{font-size:3rem;color:#ffd700}
+        .champion-card .champion-info .details .name{color:#fff;font-size:1.5rem;font-weight:800}
+        .champion-card .champion-info .details .rank-text{color:rgba(255,255,255,0.4);font-size:.9rem}
+        .champion-card .champion-stats{display:flex;gap:30px;flex-wrap:wrap}
+        .champion-card .champion-stats .stat{text-align:center}
+        .champion-card .champion-stats .stat .number{color:#ffd700;font-size:1.5rem;font-weight:800}
+        .champion-card .champion-stats .stat .label{color:rgba(255,255,255,0.3);font-size:.7rem;text-transform:uppercase;letter-spacing:.3px}
+        .search-container{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap}
+        .search-container input{flex:1;min-width:200px;padding:12px 18px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.05);border-radius:14px;color:#fff;font-size:14px;font-family:inherit;transition:all .3s ease;text-align:right}
+        .search-container input::placeholder{color:rgba(255,255,255,0.2)}
+        .search-container input:focus{outline:0;border-color:#ff4444;box-shadow:0 0 0 4px rgba(255,68,68,0.05);background:rgba(255,255,255,0.05)}
+        .search-clear{background:rgba(255,255,255,0.03);color:rgba(255,255,255,0.3);padding:12px 18px;border-radius:14px;cursor:pointer;border:1px solid rgba(255,255,255,0.05);font-size:14px;transition:all .3s ease;font-family:inherit}
+        .search-clear i{margin-left:4px}
+        .search-clear:hover{background:rgba(255,255,255,0.06);color:#fff}
+        .no-results{color:rgba(255,255,255,0.2);text-align:center;padding:30px;font-size:1.1rem}
+        .no-results i{font-size:2rem;display:block;margin-bottom:10px;opacity:.5}
+        .action-buttons{display:flex;gap:5px;flex-wrap:wrap}
+        .criteria-badge{display:inline-block;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:600;margin:2px;background:rgba(255,68,68,0.08);color:#ff8888;border:1px solid rgba(255,68,68,0.08)}
+        .criteria-badge i{margin-left:4px}
+        .score-high{color:#34d399}
+        .score-medium{color:#fbbf24}
+        .score-low{color:#ef4444}
+        .eval-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-bottom:20px}
+        .mission-item{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05);padding:12px 16px;margin:6px 0;border-radius:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;transition:all .3s ease}
+        .mission-item:hover{background:rgba(255,255,255,0.03);border-color:rgba(255,68,68,0.08)}
+        .mission-item .mission-title{color:#fff;font-weight:500;font-size:.95rem}
+        .mission-item .mission-title i{margin-left:6px;color:#ff4444}
+        .mission-item .mission-meta{color:rgba(255,255,255,0.3);font-size:12px}
+        .mission-item .mission-meta i{margin-left:4px}
+        .mission-item .mission-status{min-width:90px;text-align:right}
+        .status-completed{background:rgba(52,211,153,0.12);color:#6ee7b7;padding:4px 14px;border-radius:30px;font-size:11px;display:inline-block;border:1px solid rgba(52,211,153,0.1);font-weight:600}
+        .status-completed::before{content:'✓ '}
+        .status-pending{background:rgba(251,191,36,0.12);color:#fcd34d;padding:4px 14px;border-radius:30px;font-size:11px;display:inline-block;border:1px solid rgba(251,191,36,0.1);font-weight:600}
+        .status-pending::before{content:'◌ '}
+        .soldier-missions-box{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.04);border-radius:16px;padding:16px 20px;margin-bottom:16px;transition:all .3s ease}
+        .soldier-missions-box:hover{border-color:rgba(255,68,68,0.1);background:rgba(255,255,255,0.03)}
+        .soldier-missions-box .soldier-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,0.03)}
+        .soldier-missions-box .soldier-name{color:#ff8888;font-size:1.1rem;font-weight:700}
+        .soldier-missions-box .soldier-name i{margin-left:8px}
+        .soldier-missions-box .soldier-rank{color:rgba(255,255,255,0.35);font-size:.85rem}
+        .photos-grid{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+        .photos-grid .photo-item{position:relative;display:inline-block;border-radius:12px;overflow:hidden;border:2px solid rgba(255,255,255,0.06);transition:all .3s ease}
+        .photos-grid .photo-item:hover{border-color:rgba(255,68,68,0.3);transform:scale(1.02)}
+        .photos-grid .photo-item img{width:120px;height:120px;border-radius:10px;object-fit:cover;cursor:pointer;transition:transform .3s;display:block}
+        .photos-grid .photo-item img:hover{transform:scale(1.05)}
+        .photos-grid .photo-item .remove-photo-btn{position:absolute;top:6px;right:6px;width:28px;height:28px;background:rgba(239,68,68,0.85);backdrop-filter:blur(4px);color:#fff;border:2px solid rgba(255,255,255,0.2);border-radius:50%;cursor:pointer;font-size:12px;display:flex;align-items:center;justify-content:center;transition:all .3s ease;box-shadow:0 2px 8px rgba(0,0,0,0.3);opacity:0;transform:scale(0.8)}
+        .photos-grid .photo-item:hover .remove-photo-btn{opacity:1;transform:scale(1)}
+        .photos-grid .photo-item .remove-photo-btn:hover{background:#ef4444;transform:scale(1.15);border-color:#fff;box-shadow:0 4px 16px rgba(239,68,68,0.4)}
+        .photos-grid .photo-item .remove-photo-btn i{font-size:12px;margin:0}
+        .photo-upload-area{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+        .photo-upload-area input[type="file"]{width:auto;padding:6px 12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:10px;color:#fff;font-size:12px;cursor:pointer}
+        .photo-upload-area input[type="file"]::file-selector-button{background:rgba(255,68,68,0.2);border:none;border-radius:8px;padding:4px 12px;color:#fff;cursor:pointer;font-family:inherit}
+        .photo-upload-area input[type="file"]::file-selector-button:hover{background:rgba(255,68,68,0.3)}
+        .upload-status{font-size:12px;color:rgba(255,255,255,0.4)}
+        .upload-status.success{color:#34d399}
+        .upload-status.error{color:#ef4444}
+        ::-webkit-scrollbar{width:6px}
+        ::-webkit-scrollbar-track{background:rgba(255,255,255,0.02);border-radius:10px}
+        ::-webkit-scrollbar-thumb{background:rgba(255,68,68,0.3);border-radius:10px}
+        ::-webkit-scrollbar-thumb:hover{background:rgba(255,68,68,0.5)}
+        .lightbox{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.95);display:none;justify-content:center;align-items:center;z-index:5000;cursor:zoom-out}
+        .lightbox img{max-width:95vw;max-height:92vh;width:auto;height:auto;object-fit:contain;border-radius:12px;box-shadow:0 30px 70px rgba(0,0,0,0.8);border:1px solid rgba(255,255,255,0.2)}
+        .lightbox .close-lightbox{position:absolute;top:20px;right:30px;color:#fff;font-size:40px;cursor:pointer;font-weight:300}
+        .lightbox .close-lightbox:hover{color:#ccc}
+        .completion-message{background:linear-gradient(135deg,rgba(52,211,153,0.15),rgba(16,185,129,0.05));border:2px solid rgba(52,211,153,0.3);border-radius:16px;padding:20px 25px;margin:15px 0;text-align:center;animation:pulseGlow 2s ease-in-out infinite}
+        .completion-message h3{color:#34d399;font-size:1.5rem;font-weight:800;margin-bottom:5px}
+        .completion-message p{color:rgba(255,255,255,0.6);font-size:1rem}
+        .completion-message .icon{font-size:3rem;color:#34d399;display:block;margin-bottom:8px}
+        @keyframes pulseGlow{0%{box-shadow:0 0 20px rgba(52,211,153,0.1)}50%{box-shadow:0 0 40px rgba(52,211,153,0.2)}100%{box-shadow:0 0 20px rgba(52,211,153,0.1)}}
+        .photo-item .reactions{position:absolute;bottom:5px;right:5px;display:flex;gap:4px;background:rgba(0,0,0,0.7);backdrop-filter:blur(4px);padding:2px 8px;border-radius:20px;font-size:12px;align-items:center}
+        .photo-item .reactions .reaction-btn{cursor:pointer;padding:0 2px;transition:transform .2s;font-size:14px;font-weight:bold}
+        .photo-item .reactions .reaction-btn:hover{transform:scale(1.3)}
+        .photo-item .reactions .reaction-btn.disabled{pointer-events:none;opacity:0.7;cursor:default}
+        .photo-item .reactions .count{color:rgba(255,255,255,0.7);font-size:11px;margin-left:2px;pointer-events:none}
+        .reaction-like{color:#34d399}
+        .reaction-dislike{color:#ef4444}
+        .clear-btn{background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;border:none;padding:10px 20px;border-radius:12px;cursor:pointer;font-size:13px;font-weight:600;transition:all .3s ease;font-family:inherit;margin:5px}
+        .clear-btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(239,68,68,0.3)}
+        .clear-btn.warning{background:linear-gradient(135deg,#f59e0b,#d97706)}
+        .clear-btn.warning:hover{box-shadow:0 8px 30px rgba(245,158,11,0.3)}
+        .clear-btn.danger{background:linear-gradient(135deg,#dc2626,#991b1b)}
+        .clear-btn.danger:hover{box-shadow:0 8px 30px rgba(220,38,38,0.3)}
+        .btn-group-header{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px}
+        .assistant-badge{background:rgba(251,191,36,0.15);color:#fbbf24;border:1px solid rgba(251,191,36,0.2);padding:2px 10px;border-radius:20px;font-size:11px;font-weight:600;margin-right:8px}
+        
+        /* ====== تنبيهات العساكر ====== */
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .notification-banner {
+            border-radius: 16px;
+            padding: 18px 22px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            animation: slideIn 0.5s ease;
+            transition: all .3s ease;
+            background: rgba(255,255,255,0.03);
+            border: 2px solid rgba(255,255,255,0.08);
+        }
+        .notification-banner:hover {
+            transform: scale(1.01);
+        }
+        .notification-banner .icon { font-size: 2rem; min-width: 50px; text-align: center; }
+        .notification-banner .content { flex: 1; }
+        .notification-banner .content .title { color: #fff; font-weight: 700; font-size: 1rem; }
+        .notification-banner .content .message { color: rgba(255,255,255,0.6); font-size: 0.9rem; margin-top: 3px; }
+        .notification-banner .content .time { color: rgba(255,255,255,0.2); font-size: 0.7rem; margin-top: 5px; }
+        .notification-banner .close-btn {
+            background: rgba(255,255,255,0.05);
+            border: none;
+            color: rgba(255,255,255,0.3);
+            padding: 6px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.8rem;
+            transition: all .3s ease;
+        }
+        .notification-banner .close-btn:hover {
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+        }
+        .notification-banner.success { border-color: rgba(52,211,153,0.3); background: linear-gradient(135deg, rgba(52,211,153,0.12), rgba(16,185,129,0.04)); }
+        .notification-banner.warning { border-color: rgba(251,191,36,0.3); background: linear-gradient(135deg, rgba(251,191,36,0.12), rgba(245,158,11,0.04)); }
+        .notification-banner.info { border-color: rgba(59,130,246,0.3); background: linear-gradient(135deg, rgba(59,130,246,0.12), rgba(37,99,235,0.04)); }
+        .notification-banner.danger { border-color: rgba(239,68,68,0.3); background: linear-gradient(135deg, rgba(239,68,68,0.12), rgba(220,38,38,0.04)); }
+        .notification-banner.celebration { border-color: rgba(255,215,0,0.4); background: linear-gradient(135deg, rgba(255,215,0,0.15), rgba(245,158,11,0.05)); animation: pulseGlow 2s ease-in-out infinite; }
+        
+        @media(max-width:768px){.navbar{flex-direction:column;text-align:center;padding:15px 20px}.stats-grid{grid-template-columns:1fr 1fr}.login-modal-content{padding:30px 20px}body{padding:10px}.weekly-card{flex-direction:column;text-align:center}.weekly-card .info{justify-content:center}.weekly-card .stats{justify-content:center}.champion-card{flex-direction:column;text-align:center}.champion-card .champion-info{justify-content:center}.champion-card .champion-stats{justify-content:center}th,td{text-align:center;font-size:12px;padding:10px}.search-container{flex-direction:column}.search-container input{width:100%}.action-buttons{width:100%}.soldier-login-btn{bottom:15px;right:15px;padding:10px 18px;font-size:12px}.eval-grid{grid-template-columns:1fr}.photos-grid .photo-item img{width:80px;height:80px}.photos-grid .photo-item .remove-photo-btn{width:24px;height:24px;font-size:10px;opacity:1;transform:scale(1);top:4px;right:4px}.btn-group-header{flex-direction:column}.btn-group-header .clear-btn{width:100%}}
+    </style>
+</head>
+<body>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <span class="close-lightbox">&times;</span>
+    <img id="lightbox-img" src="" alt="Preview">
+</div>
+
+<div class="login-modal" id="login-modal">
+    <div class="login-modal-content">
+        <h2><i class="fas fa-shield-alt"></i> دخول المدير</h2>
+        <div class="form-group"><input type="text" id="admin-username" placeholder="اسم المستخدم"></div>
+        <div class="form-group"><input type="password" id="admin-password" placeholder="كلمة المرور"></div>
+        <button onclick="adminLogin()"><i class="fas fa-sign-in-alt"></i> دخول</button>
+        <button class="btn-close-modal" onclick="closeLoginModal()"><i class="fas fa-times"></i> إغلاق</button>
+    </div>
+</div>
+
+<div class="edit-modal" id="edit-modal">
+    <div class="edit-modal-content">
+        <h3><i class="fas fa-user-edit"></i> تعديل العسكري</h3>
+        <div class="form-group"><label><i class="fas fa-user"></i> الاسم الكامل</label><input type="text" id="edit-name" placeholder="الاسم الكامل"></div>
+        <div class="form-group"><label><i class="fas fa-star"></i> الرتبة</label>
+            <select id="edit-rank">
+                <option value="Cadet">Cadet</option>
+                <option value="Solo Cadet">Solo Cadet</option>
+                <option value="Officer 1">Officer 1</option>
+                <option value="Officer 2">Officer 2</option>
+                <option value="Officer 3">Officer 3</option>
+                <option value="Senior Officer">Senior Officer</option>
+                <option value="Sergeant">Sergeant</option>
+                <option value="First Sergeant">First Sergeant</option>
+                <option value="Staff Sergeant">Staff Sergeant</option>
+            </select>
+        </div>
+        <div class="btn-group"><button class="btn-cancel" onclick="closeEditModal()"><i class="fas fa-times"></i> إلغاء</button><button onclick="saveEdit()"><i class="fas fa-save"></i> حفظ التغييرات</button></div>
+    </div>
+</div>
+
+<div id="main-app">
+    <div class="navbar">
+        <h1><i class="fas fa-star"></i> Crimson Police</h1>
+        <div class="user-info">
+            <span><i class="fas fa-user-circle"></i> <span id="user-display">زائر</span></span>
+            <button class="btn-admin-login" id="admin-login-btn" onclick="showLoginModal()"><i class="fas fa-lock"></i> دخول المدير</button>
+            <button class="btn-logout hidden" id="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> خروج</button>
+        </div>
+        <div class="nav-buttons" id="nav-buttons">
+            <button class="nav-btn active" onclick="showPage('leaderboard')"><i class="fas fa-trophy"></i> المسابقة</button>
+            <button class="nav-btn hidden" id="nav-dashboard" onclick="showPage('dashboard')"><i class="fas fa-chart-pie"></i> لوحة التحكم</button>
+            <button class="nav-btn hidden" id="nav-soldiers" onclick="showPage('soldiers')"><i class="fas fa-users"></i> العساكر</button>
+            <button class="nav-btn hidden" id="nav-evaluate" onclick="showPage('evaluate')"><i class="fas fa-clipboard-list"></i> التقييم</button>
+            <button class="nav-btn hidden" id="nav-missions" onclick="showPage('missions')"><i class="fas fa-tasks"></i> المهام</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div id="dashboard-page" class="hidden">
+            <div class="stats-grid" id="stats-grid"></div>
+            <div class="card"><h2><i class="fas fa-user-plus"></i> إضافة عسكري جديد</h2>
+                <div class="form-group"><input type="text" id="new-name" placeholder="الاسم الكامل"></div>
+                <div class="form-group"><select id="new-rank">
+                    <option value="Cadet">Cadet</option>
+                    <option value="Solo Cadet">Solo Cadet</option>
+                    <option value="Officer 1">Officer 1</option>
+                    <option value="Officer 2">Officer 2</option>
+                    <option value="Officer 3">Officer 3</option>
+                    <option value="Senior Officer">Senior Officer</option>
+                    <option value="Sergeant">Sergeant</option>
+                    <option value="First Sergeant">First Sergeant</option>
+                    <option value="Staff Sergeant">Staff Sergeant</option>
+                </select></div>
+                <button onclick="addSoldier()"><i class="fas fa-plus"></i> إضافة عسكري</button>
+            </div>
+            <div class="card"><h2><i class="fas fa-plus-circle"></i> تعيين مهمة جديدة</h2>
+                <p style="color:rgba(255,255,255,0.25);font-size:13px;margin-bottom:15px;"><i class="fas fa-info-circle"></i> تعيين مهمة لأحد العساكر</p>
+                <div class="form-group"><label style="color:rgba(255,255,255,0.35);font-size:13px;"><i class="fas fa-user"></i> العسكري</label><select id="mission-soldier-select"></select></div>
+                <div class="form-group"><label style="color:rgba(255,255,255,0.35);font-size:13px;"><i class="fas fa-pen"></i> عنوان المهمة</label><input type="text" id="mission-task" placeholder="أدخل عنوان المهمة"></div>
+                <div class="form-group"><label style="color:rgba(255,255,255,0.35);font-size:13px;"><i class="fas fa-calendar-alt"></i> الموعد النهائي</label><input type="date" id="mission-date"></div>
+                <button onclick="addMission()"><i class="fas fa-plus"></i> تعيين المهمة</button>
+            </div>
+            <div class="card" id="clear-data-card">
+                <h2><i class="fas fa-broom"></i> تنظيف البيانات</h2>
+                <p style="color:rgba(255,255,255,0.3);font-size:13px;margin-bottom:15px;"><i class="fas fa-info-circle"></i> استخدم هذه الأزرار لتنظيف الذاكرة ومنع رسائل الامتلاء</p>
+                <div class="btn-group-header">
+                    <button class="clear-btn" onclick="clearOldEvaluations()"><i class="fas fa-trash-alt"></i> مسح التقييمات الأقدم من 4 أسابيع</button>
+                    <button class="clear-btn warning" onclick="clearOldMissions()"><i class="fas fa-check-double"></i> مسح المهام المكتملة الأقدم من شهر</button>
+                    <button class="clear-btn danger" onclick="clearAllData()"><i class="fas fa-radiation"></i> مسح كل البيانات (تحذير)</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="leaderboard-page">
+            <div class="card"><h2><i class="fas fa-trophy"></i> عسكري الأسبوع</h2>
+                <p style="color:rgba(255,255,255,0.25);margin-bottom:20px;"><i class="fas fa-info-circle"></i> التقييم الأسبوعي بناءً على معايير الأداء</p>
+                <div id="weekly-champion"></div>
+                <div id="weekly-leaderboard"></div>
+            </div>
+        </div>
+
+        <div id="soldiers-page" class="hidden">
+            <div class="card"><h2><i class="fas fa-users"></i> العساكر والرموز السرية</h2>
+                <div class="search-container"><input type="text" id="soldier-search" placeholder="🔍 بحث عن عسكري..." oninput="filterSoldiers()"><button class="search-clear" onclick="clearSoldierSearch()"><i class="fas fa-times"></i> مسح</button></div>
+                <div id="soldiers-table"></div>
+            </div>
+        </div>
+
+        <div id="evaluate-page" class="hidden">
+            <div class="card"><h2><i class="fas fa-clipboard-list"></i> التقييم الأسبوعي</h2>
+                <p style="color:rgba(255,255,255,0.25);margin-bottom:20px;"><i class="fas fa-info-circle"></i> تقييم العساكر بناءً على 6 معايير</p>
+                <p style="color:rgba(255,255,255,0.2);font-size:12px;margin-bottom:15px;"><i class="fas fa-info-circle"></i> كل ساعة = 1 نقطة | كل تقرير حالات = 5 نقاط | كل تقرير ديسباتش = 1 نقطة | كل درجة (من 10) = 2 نقطة</p>
+                <div class="form-group"><label style="color:rgba(255,255,255,0.35);font-size:13px;"><i class="fas fa-user"></i> اختر العسكري</label><select id="evaluate-officer-select"></select></div>
+                <div class="eval-grid">
+                    <div class="form-group"><label style="color:rgba(255,255,255,0.35);font-size:13px;"><i class="fas fa-clock"></i> ساعات المباشرة</label><input type="number" id="eval-hours" placeholder="عدد الساعات" min="0" step="0.5"></div>
+                    <div class="form-group"><label style="color:rgba(255,255,255,0.35);font-size:13px;"><i class="fas fa-file-alt"></i> تقارير الحالات</label><input type="number" id="eval-reports" placeholder="عدد التقارير" min="0" step="0.5"></div>
+                    <div class="form-group"><label style="color:rgba(255,255,255,0.35);font-size:13px;"><i class="fas fa-broadcast"></i> تقارير الديسباتش</label><input type="number" id="eval-dispatch" placeholder="عدد تقارير الديسباتش" min="0" step="0.5"></div>
+                    <div class="form-group"><label style="color:rgba(255,255,255,0.35);font-size:13px;"><i class="fas fa-handshake"></i> حسن التعامل</label><input type="number" id="eval-handling" placeholder="التقييم 1-10" min="0" max="10" step="0.5"></div>
+                    <div class="form-group"><label style="color:rgba(255,255,255,0.35);font-size:13px;"><i class="fas fa-gavel"></i> الالتزام بالقوانين</label><input type="number" id="eval-compliance" placeholder="التقييم 1-10" min="0" max="10" step="0.5"></div>
+                    <div class="form-group"><label style="color:rgba(255,255,255,0.35);font-size:13px;"><i class="fas fa-radio"></i> بلاغات الراديو</label><input type="number" id="eval-duty" placeholder="التقييم 1-10" min="0" max="10" step="0.5"></div>
+                </div>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                    <button onclick="saveEvaluation()"><i class="fas fa-save"></i> حفظ التقييم</button>
+                    <button onclick="calculateWeeklyWinner()" style="background:linear-gradient(135deg,#ffd700,#f59e0b);"><i class="fas fa-crown"></i> حساب عسكري الأسبوع</button>
+                </div>
+            </div>
+            <div class="card"><h2><i class="fas fa-history"></i> سجل التقييمات</h2><div id="evaluation-history"></div></div>
+        </div>
+
+        <div id="missions-page" class="hidden">
+            <div class="card"><h2><i class="fas fa-tasks"></i> المهام حسب العسكري</h2>
+                <p style="color:rgba(255,255,255,0.25);margin-bottom:20px;"><i class="fas fa-info-circle"></i> مهام كل عسكري مجمعة معاً</p>
+                <div class="search-container"><input type="text" id="mission-search" placeholder="🔍 بحث عن مهمة..." oninput="filterMissions()"><button class="search-clear" onclick="clearMissionSearch()"><i class="fas fa-times"></i> مسح</button></div>
+                <div id="missions-container"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<button class="soldier-login-btn" id="soldier-login-btn" onclick="showSoldierLogin()"><i class="fas fa-user-shield"></i> دخول العسكري</button>
+
+<script>
+    // ====== ImgBB API Key ======
+    const IMGBB_API_KEY = '1dbba56657bb0131baab7b4522d6de44';
+    
+    // ====== JSONBin Settings ======
+    const JSONBIN_API_KEY = '$2a$10$Ec2.QST7zxeaYYB0ECK4JuhwTtcbdc3vc/6/U/aPoBNYoEBeFSrzK';
+    const JSONBIN_BIN_ID = '6a39cfd8da38895dfeee9a21';
+    const JSONBIN_URL = `https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}`;
+    
+    // ====== ADMIN ROLES ======
+    const admins = [
+        { username: '7re2a', password: '7re2a99', name: 'القائد', role: 'commander' },
+        { username: 'commander', password: '2938', name: 'ضابط', role: 'officer' }
+    ];
+    
+    let currentAdmin=null, editingSoldierId=null, soldiers=[], missions=[], evaluations=[], weeklyWinner=null, activeSoldierSession=null;
+    const POINTS={hours:1,reports:5,dispatch:1,handling:2,compliance:2,duty:2};
+
+    // ====== نظام تنبيهات العساكر ======
+    const NOTIFICATIONS = {
+        list: [],
+        
+        add(soldierId, title, message, type = 'info') {
+            const notification = {
+                id: Date.now(),
+                soldierId: soldierId,
+                title: title,
+                message: message,
+                type: type,
+                read: false,
+                timestamp: new Date().toISOString()
+            };
+            this.list.push(notification);
+            this.saveToCloud();
+            return notification;
+        },
+        
+        addToAll(title, message, type = 'info') {
+            soldiers.forEach(soldier => {
+                this.add(soldier.id, title, message, type);
+            });
+        },
+        
+        saveToCloud() {
+            saveDataToCloud();
+        },
+        
+        loadFromCloud(data) {
+            if (data && data.notifications) {
+                this.list = data.notifications;
+            }
+        },
+        
+        getSoldierNotifications(soldierId) {
+            return this.list.filter(n => n.soldierId === soldierId && !n.read);
+        },
+        
+        markAsRead(notificationId) {
+            const notif = this.list.find(n => n.id === notificationId);
+            if (notif) {
+                notif.read = true;
+                saveDataToCloud();
+            }
+        },
+        
+        clearSoldierNotifications(soldierId) {
+            this.list = this.list.filter(n => n.soldierId !== soldierId);
+            saveDataToCloud();
+        },
+        
+        delete(notificationId) {
+            this.list = this.list.filter(n => n.id !== notificationId);
+            saveDataToCloud();
+        }
+    };
+
+    // ====== حفظ واسترجاع البيانات من JSONBin ======
+    async function saveDataToCloud() {
+        try {
+            const data = {
+                soldiers: soldiers,
+                missions: missions,
+                evaluations: evaluations,
+                weeklyWinner: weeklyWinner,
+                notifications: NOTIFICATIONS.list
+            };
+            
+            const response = await fetch(JSONBIN_URL, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-Master-Key': JSONBIN_API_KEY
+                },
+                body: JSON.stringify(data)
+            });
+            
+            if (response.ok) {
+                console.log('✅ Data saved to JSONBin');
+                return true;
+            } else {
+                console.warn('❌ Failed to save to JSONBin');
+                return false;
+            }
+        } catch (error) {
+            console.warn('❌ JSONBin save error:', error);
+            return false;
+        }
+    }
+
+    async function loadDataFromCloud() {
+        try {
+            const response = await fetch(JSONBIN_URL, {
+                method: 'GET',
+                headers: {
+                    'X-Master-Key': JSONBIN_API_KEY
+                }
+            });
+            
+            if (response.ok) {
+                const result = await response.json();
+                const data = result.record;
+                
+                if (data) {
+                    soldiers = data.soldiers || [];
+                    missions = data.missions || [];
+                    evaluations = data.evaluations || [];
+                    weeklyWinner = data.weeklyWinner || null;
+                    if (data.notifications) {
+                        NOTIFICATIONS.list = data.notifications;
+                    }
+                    console.log('✅ Data loaded from JSONBin');
+                    return true;
+                }
+            }
+            return false;
+        } catch (error) {
+            console.warn('❌ JSONBin load error:', error);
+            return false;
+        }
+    }
+
+    // ====== تهيئة البيانات الأولية ======
+    async function initData() {
+        const loaded = await loadDataFromCloud();
+        
+        if (!loaded) {
+            // بيانات أولية لو مفيش حاجة في السحابة
+            soldiers = [
+                {id:1, name:'أحمد محمد', rank:'Cadet', code:'1234'},
+                {id:2, name:'خالد عبدالله', rank:'Officer 2', code:'5678'},
+                {id:3, name:'سعد الوهيبي', rank:'Staff Sergeant', code:'9012'}
+            ];
+            missions = [
+                {id:1, soldierId:1, task:'تقرير ميداني أسبوعي', dueDate:'2026-06-20', status:'pending', photos:[]},
+                {id:2, soldierId:1, task:'تقرير تدريبي', dueDate:'2026-06-16', status:'pending', photos:[]},
+                {id:3, soldierId:2, task:'تقرير المهمة', dueDate:'2026-06-18', status:'pending', photos:[]},
+                {id:4, soldierId:3, task:'تقرير القيادة', dueDate:'2026-06-17', status:'pending', photos:[]}
+            ];
+            evaluations = [];
+            weeklyWinner = null;
+            NOTIFICATIONS.list = [];
+            await saveDataToCloud();
+        }
+        
+        refreshAll();
+    }
+
+    // ====== استبدال saveData القديمة ======
+    async function saveData() {
+        return await saveDataToCloud();
+    }
+
+    // ====== استبدال loadData القديمة ======
+    async function loadData() {
+        return await loadDataFromCloud();
+    }
+
+    function openLightbox(src){document.getElementById('lightbox-img').src=src;document.getElementById('lightbox').style.display='flex';document.body.style.overflow='hidden';}
+    function closeLightbox(){document.getElementById('lightbox').style.display='none';document.body.style.overflow='auto';}
+
+    // ====== REACTION ======
+    window.reactToPhoto = function(missionId, photoIndex, type) {
+        if (!currentAdmin) {
+            alert('⚠️ يجب تسجيل الدخول كمدير للتفاعل مع الصور');
+            return;
+        }
+        const mission = missions.find(m => m.id === missionId);
+        if (!mission || !mission.photos || !mission.photos[photoIndex]) return;
+        const photo = mission.photos[photoIndex];
+        if (!photo.reactions) photo.reactions = { like: 0, dislike: 0 };
+        if (photo.reactions[type + '_by_admin']) {
+            photo.reactions[type] = Math.max(0, (photo.reactions[type] || 0) - 1);
+            photo.reactions[type + '_by_admin'] = false;
+            saveData();
+            refreshAll();
+            if (activeSoldierSession) renderSoldierDashboard(activeSoldierSession);
+            return;
+        }
+        const opposite = type === 'like' ? 'dislike' : 'like';
+        if (photo.reactions[opposite + '_by_admin']) {
+            photo.reactions[opposite] = Math.max(0, (photo.reactions[opposite] || 0) - 1);
+            photo.reactions[opposite + '_by_admin'] = false;
+        }
+        photo.reactions[type] = (photo.reactions[type] || 0) + 1;
+        photo.reactions[type + '_by_admin'] = true;
+        saveData();
+        refreshAll();
+        if (activeSoldierSession) renderSoldierDashboard(activeSoldierSession);
+    };
+
+    async function uploadImageToImgBB(file){const formData=new FormData();formData.append('key',IMGBB_API_KEY);formData.append('image',file);try{const response=await fetch('https://api.imgbb.com/1/upload',{method:'POST',body:formData});const data=await response.json();if(data.success)return data.data.url;else throw new Error(data.error?.message||'فشل رفع الصورة');}catch(error){console.error('Upload error:',error);throw error;}}
+
+    window.uploadMissionPhoto=async function(missionId){const fileInput=document.getElementById(`photo-input-${missionId}`);if(!fileInput||!fileInput.files||fileInput.files.length===0){alert('⚠️ الرجاء اختيار صورة أولاً');return;}const file=fileInput.files[0];const statusEl=document.getElementById(`upload-status-${missionId}`);if(statusEl){statusEl.textContent='⏳ جاري الرفع...';statusEl.className='upload-status';}try{const imageUrl=await uploadImageToImgBB(file);const mission=missions.find(m=>m.id===missionId);if(mission){if(!mission.photos)mission.photos=[];mission.photos.push({data:imageUrl,reactions:{like:0,dislike:0}});await saveData();if(statusEl){statusEl.textContent='✅ تم الرفع والحفظ بنجاح!';statusEl.className='upload-status success';}fileInput.value='';if(activeSoldierSession)renderSoldierDashboard(activeSoldierSession);else renderGroupedMissions();alert('📸 تم رفع الصورة بنجاح!');}}catch(error){console.error('Upload error:',error);if(statusEl){statusEl.textContent='❌ فشل الرفع: '+error.message;statusEl.className='upload-status error';}alert('❌ فشل رفع الصورة: '+error.message);}};
+
+    window.removeMissionPhoto=function(missionId,photoIndex){if(!currentAdmin&&!activeSoldierSession){alert('⚠️ غير مسموح');return;}const mission=missions.find(m=>m.id===missionId);if(!mission)return;if(activeSoldierSession&&mission.soldierId!==activeSoldierSession.id){alert('⚠️ هذه الصورة ليست لك');return;}if(!confirm('هل أنت متأكد من حذف هذه الصورة؟'))return;if(mission&&mission.photos){mission.photos.splice(photoIndex,1);saveData();if(activeSoldierSession)renderSoldierDashboard(activeSoldierSession);else renderGroupedMissions();alert('🗑️ تم حذف الصورة');}};
+
+    // ====== CLEAR DATA ======
+    function clearOldEvaluations(){
+        if(!currentAdmin || currentAdmin.role !== 'commander') {
+            alert('⚠️ غير مسموح! هذه الصلاحية متاحة فقط للقائد.');
+            return;
+        }
+        if(!confirm('⚠️ هل أنت متأكد من حذف جميع التقييمات الأقدم من 4 أسابيع؟'))return;
+        const fourWeeksAgo=getWeekNumber()-4;
+        const initialCount=evaluations.length;
+        evaluations=evaluations.filter(e=>e.week>=fourWeeksAgo);
+        saveData();refreshAll();alert(`✅ تم حذف ${initialCount-evaluations.length} تقييم قديم.`);
+    }
+    function clearOldMissions(){
+        if(!currentAdmin || currentAdmin.role !== 'commander') {
+            alert('⚠️ غير مسموح! هذه الصلاحية متاحة فقط للقائد.');
+            return;
+        }
+        if(!confirm('⚠️ هل أنت متأكد من حذف جميع المهام المكتملة الأقدم من شهر؟'))return;
+        const oneMonthAgo=new Date();oneMonthAgo.setMonth(oneMonthAgo.getMonth()-1);
+        const initialCount=missions.length;
+        missions=missions.filter(m=>{if(m.status!=='completed')return true;const dueDate=new Date(m.dueDate);return dueDate>oneMonthAgo;});
+        saveData();refreshAll();alert(`✅ تم حذف ${initialCount-missions.length} مهمة مكتملة قديمة.`);
+    }
+    function clearAllData(){
+        if(!currentAdmin || currentAdmin.role !== 'commander') {
+            alert('⚠️ غير مسموح! هذه الصلاحية متاحة فقط للقائد.');
+            return;
+        }
+        if(!confirm('⚠️ تحذير! هذا سيحذف جميع البيانات. هل أنت متأكد؟'))return;
+        if(!confirm('⚠️ تأكيد نهائي: هل تريد مسح كل شيء؟'))return;
+        soldiers=[];missions=[];evaluations=[];weeklyWinner=null;
+        saveData();refreshAll();alert('🗑️ تم مسح جميع البيانات.');
+    }
+
+    function deleteSoldier(soldierId){
+        if(!currentAdmin || currentAdmin.role !== 'commander') {
+            alert('⚠️ غير مسموح! حذف العساكر متاح فقط للقائد.');
+            return;
+        }
+        const soldier=soldiers.find(s=>s.id===soldierId);
+        if(confirm(`حذف ${soldier?.name}؟ سيتم حذف جميع المهام والتقييمات أيضاً.`)){
+            soldiers=soldiers.filter(s=>s.id!==soldierId);
+            missions=missions.filter(m=>m.soldierId!==soldierId);
+            evaluations=evaluations.filter(e=>e.officerId!==soldierId);
+            if(weeklyWinner&&weeklyWinner.officerId===soldierId)weeklyWinner=null;
+            saveData();refreshAll();
+        }
+    }
+
+    function deleteMission(missionId){
+        if(!currentAdmin || currentAdmin.role !== 'commander') {
+            alert('⚠️ غير مسموح! حذف المهام متاح فقط للقائد.');
+            return;
+        }
+        if(confirm('هل أنت متأكد من حذف هذه المهمة؟')){
+            missions=missions.filter(m=>m.id!==missionId);
+            saveData();refreshAll();
+        }
+    }
+
+    function refreshAll(){if(currentAdmin){updateStats();updateSoldierSelect();updateEvaluateSelect();renderSoldiersTable();renderGroupedMissions();renderEvaluationHistory();}renderWeeklyLeaderboard();renderChampion();}
+    
+    // ====== حساب رقم الأسبوع يبدأ من تاريخ اليوم ======
+    function getWeekNumber() {
+        const SYSTEM_START = new Date();
+        SYSTEM_START.setHours(0, 0, 0, 0);
+        const now = new Date();
+        const diffTime = now - SYSTEM_START;
+        const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+        let weekNumber = Math.floor(diffDays / 7) + 1;
+        if (diffDays < 0) weekNumber = 1;
+        return weekNumber;
+    }
+    
+    function getWeekLabel() {
+        const week = getWeekNumber();
+        return `الأسبوع ${week}`;
+    }
+    
+    function updateStats(){const totalSoldiers=soldiers.length;const totalMissions=missions.length;const totalEvals=evaluations.length;const thisWeek=getWeekNumber();const thisWeekEvals=evaluations.filter(e=>e.week===thisWeek);document.getElementById('stats-grid').innerHTML=`<div class="stat-card"><i class="fas fa-users"></i><h3>${totalSoldiers}</h3><p>العساكر</p></div><div class="stat-card"><i class="fas fa-tasks"></i><h3>${totalMissions}</h3><p>المهام</p></div><div class="stat-card"><i class="fas fa-clipboard-list"></i><h3>${totalEvals}</h3><p>التقييمات</p></div><div class="stat-card"><i class="fas fa-calendar-week"></i><h3>${thisWeekEvals.length}</h3><p>هذا الأسبوع</p></div>`;}
+    function updateSoldierSelect(){const select=document.getElementById('mission-soldier-select');if(select){select.innerHTML='<option value="">اختر العسكري</option>';soldiers.forEach(s=>{select.innerHTML+=`<option value="${s.id}">${s.name} - ${s.rank}</option>`;});}}
+    function updateEvaluateSelect(){const select=document.getElementById('evaluate-officer-select');if(select){select.innerHTML='<option value="">اختر العسكري</option>';soldiers.forEach(s=>{select.innerHTML+=`<option value="${s.id}">${s.name} - ${s.rank}</option>`;});}}
+
+    function renderSoldiersTable(){const searchTerm=document.getElementById('soldier-search')?.value.toLowerCase()||'';let filtered=searchTerm?soldiers.filter(s=>s.name.toLowerCase().includes(searchTerm)||s.rank.toLowerCase().includes(searchTerm)):soldiers;let html=`<table><thead><tr><th><i class="fas fa-hashtag"></i> #</th><th><i class="fas fa-user"></i> الاسم</th><th><i class="fas fa-star"></i> الرتبة</th><th><i class="fas fa-key"></i> الرمز السري</th><th><i class="fas fa-cog"></i> الإجراءات</th></tr></thead><tbody>`;if(filtered.length===0){html+=`<tr><td colspan="5" style="text-align:center;color:rgba(255,255,255,0.2);padding:30px;"><i class="fas fa-search" style="display:block;font-size:2rem;margin-bottom:10px;opacity:0.5;"></i>لا يوجد عساكر.</td></tr>`;}else{filtered.forEach(soldier=>{const isCommander = currentAdmin && currentAdmin.role === 'commander';
+const deleteBtn = isCommander ? `<button class="small-btn danger-btn" onclick="deleteSoldier(${soldier.id})"><i class="fas fa-trash"></i> حذف</button>` : `<button class="small-btn danger-btn" style="opacity:0.5;cursor:not-allowed;" title="غير مسموح - فقط للقائد"><i class="fas fa-trash"></i> حذف</button>`;
+html+=`<tr><td>${soldier.id}</td><td><strong>${soldier.name}</strong></td><td>${soldier.rank}</td><td><span class="code-box"><i class="fas fa-lock"></i> ${soldier.code}</span><br><button class="small-btn" style="background:rgba(255,68,68,0.15);color:#ff8888;" onclick="copyText('${soldier.code}')"><i class="fas fa-copy"></i> نسخ</button><button class="small-btn warning-btn" onclick="generateNewCode(${soldier.id})"><i class="fas fa-sync"></i> تجديد</button></td><td><button class="small-btn edit-btn" onclick="openEditModal(${soldier.id})"><i class="fas fa-edit"></i> تعديل</button>${deleteBtn}</td></tr>`;});}html+=`</tbody></table>`;document.getElementById('soldiers-table').innerHTML=`<div class="table-container">${html}</div>`;}
+    function filterSoldiers(){renderSoldiersTable();}
+    function clearSoldierSearch(){document.getElementById('soldier-search').value='';renderSoldiersTable();}
+
+    function renderGroupedMissions(){const container=document.getElementById('missions-container');if(!container)return;const isAdmin=currentAdmin!==null;const isCommander = currentAdmin && currentAdmin.role === 'commander';const canReact = currentAdmin !== null;
+    const searchTerm=document.getElementById('mission-search')?.value.toLowerCase()||'';let filteredSoldiers=soldiers;let filteredMissions=missions;if(searchTerm){filteredSoldiers=soldiers.filter(s=>s.name.toLowerCase().includes(searchTerm));filteredMissions=missions.filter(m=>m.task.toLowerCase().includes(searchTerm)||m.dueDate.includes(searchTerm)||soldiers.find(s=>s.id===m.soldierId)?.name.toLowerCase().includes(searchTerm));const soldierIds=new Set(filteredMissions.map(m=>m.soldierId));filteredSoldiers=filteredSoldiers.filter(s=>soldierIds.has(s.id)||filteredMissions.length===0);}if(filteredSoldiers.length===0&&filteredMissions.length===0){container.innerHTML='<div class="no-results"><i class="fas fa-inbox"></i>لا توجد مهام بعد.</div>';return;}let html='';filteredSoldiers.forEach(soldier=>{const soldierMissions=filteredMissions.filter(m=>m.soldierId===soldier.id);if(soldierMissions.length===0){html+=`<div class="soldier-missions-box" style="padding:15px 20px;margin-bottom:15px;background:rgba(255,255,255,0.02);border-radius:16px;border:1px solid rgba(255,255,255,0.04);"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:8px;"><span style="color:#ff8888;font-weight:700;"><i class="fas fa-user-circle"></i> ${soldier.name}</span><span style="color:rgba(255,255,255,0.3);font-size:0.8rem;">${soldier.rank}</span></div><div style="color:rgba(255,255,255,0.2);text-align:center;padding:15px 0;"><i class="fas fa-inbox" style="display:block;font-size:1.5rem;margin-bottom:5px;opacity:0.5;"></i> لا توجد مهام</div></div>`;return;}let missionsListHtml='';soldierMissions.forEach(m=>{let actionsHtml='';if(isAdmin && m.status === 'completed'){actionsHtml += `<button class="small-btn warning-btn" onclick="undoMission(${m.id})"><i class="fas fa-undo"></i> تراجع</button>`;}if(isAdmin && m.status === 'pending'){actionsHtml += `<button class="small-btn complete-btn" onclick="toggleMissionStatus(${m.id})"><i class="fas fa-check"></i> إنجاز</button>`;}if(isCommander){actionsHtml += `<button class="small-btn danger-btn" onclick="deleteMission(${m.id})"><i class="fas fa-trash"></i></button>`;}else if(isAdmin){actionsHtml += `<button class="small-btn danger-btn" style="opacity:0.5;cursor:not-allowed;" title="غير مسموح - فقط للقائد"><i class="fas fa-trash"></i></button>`;}let photosHtml='';if(m.photos&&m.photos.length>0){photosHtml=`<div class="photos-grid">`;m.photos.forEach((photo,idx)=>{const reactions=photo.reactions||{like:0,dislike:0};const reactionClass = canReact ? 'reaction-btn' : 'reaction-btn disabled';let likeClick='';let dislikeClick='';if(canReact){likeClick=`onclick="reactToPhoto(${m.id},${idx},'like')"`;dislikeClick=`onclick="reactToPhoto(${m.id},${idx},'dislike')"`;}photosHtml+=`<div class="photo-item"><img src="${photo.data}" alt="صورة ${idx+1}" onclick="openLightbox('${photo.data}')"><div class="reactions"><span class="reaction-like ${reactionClass}" ${likeClick}>✅ <span class="count">${reactions.like||0}</span></span><span class="reaction-dislike ${reactionClass}" ${dislikeClick}>❌ <span class="count">${reactions.dislike||0}</span></span></div>${isAdmin?`<button class="remove-photo-btn" onclick="removeMissionPhoto(${m.id},${idx})">×</button>`:''}</div>`;});photosHtml+=`</div>`;}let uploadHtml='';if(m.status==='pending'&&!isAdmin){uploadHtml=`<div class="photo-upload-area"><input type="file" id="photo-input-${m.id}" accept="image/*"><button class="small-btn complete-btn" onclick="uploadMissionPhoto(${m.id})"><i class="fas fa-upload"></i> رفع صورة</button><span id="upload-status-${m.id}" class="upload-status"></span></div>`;}missionsListHtml+=`<div class="mission-item"><div style="flex:1;"><div class="mission-title"><i class="fas fa-file-alt"></i> ${m.task}</div><div class="mission-meta"><i class="fas fa-calendar-alt"></i> ${m.dueDate}</div>${photosHtml}</div><div class="mission-status"><span class="${m.status==='completed'?'status-completed':'status-pending'}">${m.status==='completed'?'مكتمل':'قيد الانتظار'}</span></div><div>${actionsHtml}</div></div>`;});html+=`<div class="soldier-missions-box"><div class="soldier-header"><div><span class="soldier-name"><i class="fas fa-user-circle"></i> ${soldier.name}</span><span class="soldier-rank"> - ${soldier.rank}</span></div></div><div style="margin-top:5px;">${missionsListHtml}</div></div>`;});container.innerHTML=html;}
+    function filterMissions(){renderGroupedMissions();}
+    function clearMissionSearch(){document.getElementById('mission-search').value='';renderGroupedMissions();}
+
+    function undoMission(missionId){if(!currentAdmin)return;const mission=missions.find(m=>m.id===missionId);if(!mission)return;if(mission.status==='completed'){mission.status='pending';saveData();refreshAll();alert('↩️ تم إرجاع المهمة إلى "قيد الانتظار"');}}
+    function toggleMissionStatus(missionId){if(!currentAdmin)return;const mission=missions.find(m=>m.id===missionId);if(!mission)return;if(mission.status==='pending'){mission.status='completed';saveData();refreshAll();alert('✅ تم إنجاز المهمة!');}}
+
+    function calculatePoints(value,pointsPerUnit){return value*pointsPerUnit;}
+    function saveEvaluation(){if(!currentAdmin){alert('الرجاء تسجيل الدخول كمدير أولاً');return;}const officerId=parseInt(document.getElementById('evaluate-officer-select').value);if(!officerId){alert('الرجاء اختيار العسكري');return;}const hours=parseFloat(document.getElementById('eval-hours').value)||0;const reports=parseFloat(document.getElementById('eval-reports').value)||0;const dispatch=parseFloat(document.getElementById('eval-dispatch').value)||0;const handling=parseFloat(document.getElementById('eval-handling').value)||0;const compliance=parseFloat(document.getElementById('eval-compliance').value)||0;const duty=parseFloat(document.getElementById('eval-duty').value)||0;const week=getWeekNumber();const weekLabel=getWeekLabel();const existingIdx=evaluations.findIndex(e=>e.officerId===officerId&&e.week===week);const pointsHours=calculatePoints(hours,POINTS.hours);const pointsReports=calculatePoints(reports,POINTS.reports);const pointsDispatch=calculatePoints(dispatch,POINTS.dispatch);const pointsHandling=calculatePoints(handling,POINTS.handling);const pointsCompliance=calculatePoints(compliance,POINTS.compliance);const pointsDuty=calculatePoints(duty,POINTS.duty);const totalPoints=pointsHours+pointsReports+pointsDispatch+pointsHandling+pointsCompliance+pointsDuty;const evalData={id:Date.now(),officerId,week,weekLabel,date:new Date().toISOString(),criteria:{hours:{value:hours,points:pointsHours,label:'ساعات'},reports:{value:reports,points:pointsReports,label:'تقارير'},dispatch:{value:dispatch,points:pointsDispatch,label:'ديسباتش'},handling:{value:handling,points:pointsHandling,label:'تعامل'},compliance:{value:compliance,points:pointsCompliance,label:'التزام'},duty:{value:duty,points:pointsDuty,label:'راديو'}},totalPoints};if(existingIdx!==-1){evaluations[existingIdx]=evalData;alert('✅ تم تحديث التقييم بنجاح!');}else{evaluations.push(evalData);alert('✅ تم حفظ التقييم بنجاح!');}saveData();refreshAll();clearEvaluationForm();}
+    function clearEvaluationForm(){document.getElementById('evaluate-officer-select').value='';document.getElementById('eval-hours').value='';document.getElementById('eval-reports').value='';document.getElementById('eval-dispatch').value='';document.getElementById('eval-handling').value='';document.getElementById('eval-compliance').value='';document.getElementById('eval-duty').value='';}
+
+    // ====== حساب عسكري الأسبوع مع تنبيه للجميع ======
+    function calculateWeeklyWinner(){
+        const week = getWeekNumber();
+        const weekEvals = evaluations.filter(e => e.week === week);
+        
+        if (weekEvals.length === 0) {
+            alert('⚠️ لا يوجد تقييمات لهذا الأسبوع. الرجاء حفظ التقييمات أولاً.');
+            return;
+        }
+        
+        weekEvals.sort((a, b) => b.totalPoints - a.totalPoints);
+        
+        if (weekEvals.length > 0) {
+            const winnerId = weekEvals[0].officerId;
+            const winner = soldiers.find(s => s.id === winnerId);
+            
+            if (winner) {
+                weeklyWinner = {
+                    id: Date.now(),
+                    officerId: winnerId,
+                    name: winner.name,
+                    rank: winner.rank,
+                    week: week,
+                    weekLabel: getWeekLabel(),
+                    totalPoints: weekEvals[0].totalPoints,
+                    criteria: weekEvals[0].criteria,
+                    date: new Date().toISOString()
+                };
+                
+                // ====== 1. تنبيه للفائز ======
+                NOTIFICATIONS.add(
+                    winnerId,
+                    '🏆 عسكري الأسبوع!',
+                    `تهانينا! لقد تم اختيارك كـ "عسكري الأسبوع" للـ ${getWeekLabel()} بـ ${weekEvals[0].totalPoints} نقطة! 🎉`,
+                    'celebration'
+                );
+                
+                // ====== 2. تنبيه للجميع (كل العساكر) ======
+                soldiers.forEach(soldier => {
+                    if (soldier.id === winnerId) return;
+                    
+                    NOTIFICATIONS.add(
+                        soldier.id,
+                        '📢 تم إعلان عسكري الأسبوع!',
+                        `تم إعلان "${winner.name}" كـ "عسكري الأسبوع" للـ ${getWeekLabel()} بـ ${weekEvals[0].totalPoints} نقطة! 🎉`,
+                        'info'
+                    );
+                });
+                
+                // ====== 3. تنبيه للمركز الثاني ======
+                if (weekEvals.length > 1) {
+                    const secondId = weekEvals[1].officerId;
+                    const second = soldiers.find(s => s.id === secondId);
+                    if (second) {
+                        NOTIFICATIONS.add(
+                            secondId,
+                            '🥈 المركز الثاني!',
+                            `أداء رائع! لقد حصلت على المركز الثاني في ${getWeekLabel()} بـ ${weekEvals[1].totalPoints} نقطة! 💪`,
+                            'warning'
+                        );
+                    }
+                }
+                
+                // ====== 4. تنبيه للمركز الثالث ======
+                if (weekEvals.length > 2) {
+                    const thirdId = weekEvals[2].officerId;
+                    const third = soldiers.find(s => s.id === thirdId);
+                    if (third) {
+                        NOTIFICATIONS.add(
+                            thirdId,
+                            '🥉 المركز الثالث!',
+                            `أداء ممتاز! لقد حصلت على المركز الثالث في ${getWeekLabel()} بـ ${weekEvals[2].totalPoints} نقطة! 🌟`,
+                            'info'
+                        );
+                    }
+                }
+                
+                saveData();
+                refreshAll();
+                
+                alert(`🏆 ${winner.name} (${winner.rank}) هو عسكري الأسبوع بـ ${weekEvals[0].totalPoints} نقطة!\n\n✅ تم إرسال تنبيهات لجميع العساكر!`);
+            }
+        }
+    }
+
+    function renderWeeklyLeaderboard(){const container=document.getElementById('weekly-leaderboard');if(!container)return;const week=getWeekNumber();const weekEvals=evaluations.filter(e=>e.week===week);if(weekEvals.length===0){container.innerHTML='<div class="no-results" style="padding:20px;"><i class="fas fa-clipboard-list" style="display:block;font-size:2rem;margin-bottom:10px;opacity:0.5;"></i>لا يوجد تقييمات لهذا الأسبوع.</div>';return;}weekEvals.sort((a,b)=>b.totalPoints-a.totalPoints);let html='';weekEvals.forEach((evalItem,index)=>{const officer=soldiers.find(s=>s.id===evalItem.officerId);if(!officer)return;const rank=index+1;let rankClass='',medal='';if(rank===1){rankClass='gold';medal='🥇';}else if(rank===2){rankClass='silver';medal='🥈';}else if(rank===3){rankClass='bronze';medal='🥉';}const criteriaValues=Object.entries(evalItem.criteria).map(([key,c])=>`${c.label}: ${c.value}`).join(' | ');html+=`<div class="weekly-card"><div class="info"><div class="rank ${rankClass}">${medal||rank}</div><div><div class="name">${officer.name}</div><div class="rank-text">${officer.rank}</div></div></div><div class="stats"><div class="stat-item"><div class="number" style="color:#ffd700;">${evalItem.totalPoints}</div><div class="label"><i class="fas fa-star"></i> النقاط</div></div><div class="stat-item"><div class="number" style="font-size:0.8rem;">${criteriaValues}</div><div class="label"><i class="fas fa-chart-bar"></i> المعايير</div></div></div></div>`;});container.innerHTML=html;}
+    
+    function renderChampion(){
+        const container = document.getElementById('weekly-champion');
+        if (!container) return;
+        
+        if (!weeklyWinner) {
+            container.innerHTML = `
+                <div style="text-align:center;padding:30px;background:rgba(255,215,0,0.03);border-radius:20px;border:1px solid rgba(255,215,0,0.05);">
+                    <i class="fas fa-crown" style="font-size:3rem;color:rgba(255,215,0,0.2);display:block;margin-bottom:10px;"></i>
+                    <p style="color:rgba(255,255,255,0.2);">لم يتم اختيار عسكري الأسبوع بعد.</p>
+                    <p style="color:rgba(255,255,255,0.15);font-size:0.9rem;">اذهب إلى صفحة التقييم واحسب الفائز.</p>
+                </div>
+            `;
+            return;
+        }
+        
+        const officer = soldiers.find(s => s.id === weeklyWinner.officerId);
+        if (!officer) {
+            container.innerHTML = '';
+            return;
+        }
+        
+        const criteria = weeklyWinner.criteria || {};
+        const items = [
+            {key:'hours', label:'ساعات', icon:'fa-clock'},
+            {key:'reports', label:'تقارير', icon:'fa-file-alt'},
+            {key:'dispatch', label:'ديسباتش', icon:'fa-broadcast'},
+            {key:'handling', label:'تعامل', icon:'fa-handshake'},
+            {key:'compliance', label:'التزام', icon:'fa-gavel'},
+            {key:'duty', label:'راديو', icon:'fa-radio'}
+        ];
+        
+        let statsHtml = '';
+        items.forEach(item => {
+            const c = criteria[item.key];
+            if (c) {
+                statsHtml += `
+                    <div class="stat">
+                        <div class="number" style="font-size:1.2rem;">${c.value}</div>
+                        <div class="label"><i class="fas ${item.icon}"></i> ${item.label}</div>
+                    </div>
+                `;
+            }
+        });
+        
+        container.innerHTML = `
+            <div class="champion-card">
+                <div class="champion-info">
+                    <div class="crown">👑</div>
+                    <div class="details">
+                        <div class="name">
+                            ${officer.name}
+                            <span style="font-size:0.9rem;background:linear-gradient(135deg,#ffd700,#f59e0b);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700;margin-right:12px;">
+                                🏆 عسكري الأسبوع
+                            </span>
+                        </div>
+                        <div class="rank-text">${officer.rank} • ${weeklyWinner.weekLabel}</div>
+                        <div style="margin-top:5px;">
+                            <span class="criteria-badge"><i class="fas fa-star" style="color:#ffd700;"></i> النقاط: ${weeklyWinner.totalPoints}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="champion-stats">${statsHtml}</div>
+            </div>
+        `;
+    }
+    
+    function renderEvaluationHistory(){const container=document.getElementById('evaluation-history');if(!container)return;if(evaluations.length===0){container.innerHTML='<div style="text-align:center;padding:20px;color:rgba(255,255,255,0.2);"><i class="fas fa-history" style="display:block;font-size:1.5rem;margin-bottom:8px;opacity:0.5;"></i>لا يوجد سجل تقييمات.</div>';return;}const sorted=[...evaluations].sort((a,b)=>new Date(b.date)-new Date(a.date));let html=`<table><thead><tr><th><i class="fas fa-calendar-week"></i> الأسبوع</th><th><i class="fas fa-user"></i> العسكري</th><th><i class="fas fa-star"></i> النقاط</th><th><i class="fas fa-chart-bar"></i> التفاصيل</th></tr></thead><tbody>`;sorted.slice(0,20).forEach(evalItem=>{const officer=soldiers.find(s=>s.id===evalItem.officerId);if(!officer)return;const criteriaDetails=Object.entries(evalItem.criteria).map(([key,c])=>`${c.label}: ${c.value}`).join(' | ');html+=`<tr><td>${evalItem.weekLabel}</td><td><strong>${officer.name}</strong> (${officer.rank})</td><td><span style="color:#ffd700;font-weight:700;">${evalItem.totalPoints}</span></td><td style="font-size:0.8rem;color:rgba(255,255,255,0.5);">${criteriaDetails}</td></tr>`;});html+=`</tbody></table>`;container.innerHTML=`<div class="table-container">${html}</div>`;}
+
+    function addSoldier(){if(!currentAdmin){alert('الرجاء تسجيل الدخول كمدير أولاً');return;}const name=document.getElementById('new-name').value.trim();const rank=document.getElementById('new-rank').value;if(!name){alert('الرجاء إدخال الاسم');return;}const newId=soldiers.length>0?Math.max(...soldiers.map(s=>s.id))+1:1;const newCode=Math.floor(1000+Math.random()*9000).toString();soldiers.push({id:newId,name,rank,code:newCode});document.getElementById('new-name').value='';saveData();refreshAll();alert(`✅ تم إضافة ${name}\n🔑 الرمز السري: ${newCode}`);}
+    function generateNewCode(soldierId){if(!currentAdmin)return;const soldier=soldiers.find(s=>s.id===soldierId);if(soldier){const newCode=Math.floor(1000+Math.random()*9000).toString();soldier.code=newCode;saveData();renderSoldiersTable();alert(`✅ تم تجديد الرمز السري لـ ${soldier.name}\n🔑 الرمز الجديد: ${newCode}`);}}
+    function openEditModal(soldierId){if(!currentAdmin)return;const soldier=soldiers.find(s=>s.id===soldierId);if(!soldier)return;editingSoldierId=soldierId;document.getElementById('edit-name').value=soldier.name;document.getElementById('edit-rank').value=soldier.rank;document.getElementById('edit-modal').style.display='flex';}
+    function closeEditModal(){document.getElementById('edit-modal').style.display='none';editingSoldierId=null;}
+    function saveEdit(){if(!currentAdmin)return;const newName=document.getElementById('edit-name').value.trim();const newRank=document.getElementById('edit-rank').value;if(!newName){alert('الرجاء إدخال الاسم');return;}const soldier=soldiers.find(s=>s.id===editingSoldierId);if(soldier){soldier.name=newName;soldier.rank=newRank;saveData();refreshAll();closeEditModal();alert('✅ تم تحديث بيانات العسكري بنجاح');}}
+    function addMission(){if(!currentAdmin){alert('الرجاء تسجيل الدخول كمدير أولاً');return;}const soldierId=parseInt(document.getElementById('mission-soldier-select').value);const task=document.getElementById('mission-task').value.trim();const dueDate=document.getElementById('mission-date').value;if(!soldierId||!task||!dueDate){alert('الرجاء ملء جميع الحقول');return;}const newId=missions.length>0?Math.max(...missions.map(m=>m.id))+1:1;missions.push({id:newId,soldierId,task,dueDate,status:'pending',photos:[]});document.getElementById('mission-task').value='';document.getElementById('mission-date').value='';saveData();refreshAll();alert('✅ تم تعيين المهمة بنجاح');}
+    function copyText(text){navigator.clipboard.writeText(text);alert('📋 تم نسخ الرمز السري: '+text);}
+
+    function showLoginModal(){document.getElementById('login-modal').style.display='flex';}
+    function closeLoginModal(){document.getElementById('login-modal').style.display='none';}
+
+    function adminLogin(){
+        const username=document.getElementById('admin-username').value.trim();
+        const password=document.getElementById('admin-password').value.trim();
+        const admin=admins.find(a=>a.username===username&&a.password===password);
+        if(admin){
+            currentAdmin=admin;
+            closeLoginModal();
+            document.getElementById('admin-username').value='';
+            document.getElementById('admin-password').value='';
+            const roleText = admin.role === 'commander' ? 'القائد' : 'ضابط';
+            document.getElementById('user-display').innerHTML = `👤 ${admin.name} <span class="assistant-badge">${roleText}</span>`;
+            document.getElementById('admin-login-btn').classList.add('hidden');
+            document.getElementById('logout-btn').classList.remove('hidden');
+            document.getElementById('nav-dashboard').classList.remove('hidden');
+            document.getElementById('nav-soldiers').classList.remove('hidden');
+            document.getElementById('nav-evaluate').classList.remove('hidden');
+            document.getElementById('nav-missions').classList.remove('hidden');
+            document.getElementById('dashboard-page').classList.remove('hidden');
+            document.getElementById('leaderboard-page').classList.add('hidden');
+            if(admin.role === 'commander'){
+                document.getElementById('clear-data-card').style.display = 'block';
+            } else {
+                document.getElementById('clear-data-card').style.display = 'none';
+            }
+            initData();
+        }else{
+            alert('❌ اسم المستخدم أو كلمة المرور غير صحيحة');
+        }
+    }
+
+    function logout(){saveData();currentAdmin=null;document.getElementById('user-display').textContent='زائر';document.getElementById('admin-login-btn').classList.remove('hidden');document.getElementById('logout-btn').classList.add('hidden');document.getElementById('nav-dashboard').classList.add('hidden');document.getElementById('nav-soldiers').classList.add('hidden');document.getElementById('nav-evaluate').classList.add('hidden');document.getElementById('nav-missions').classList.add('hidden');document.getElementById('dashboard-page').classList.add('hidden');document.getElementById('soldiers-page').classList.add('hidden');document.getElementById('evaluate-page').classList.add('hidden');document.getElementById('missions-page').classList.add('hidden');document.getElementById('leaderboard-page').classList.remove('hidden');refreshAll();}
+    function showPage(page){['dashboard','leaderboard','soldiers','evaluate','missions'].forEach(p=>{document.getElementById(p+'-page').classList.add('hidden');});document.getElementById(page+'-page').classList.remove('hidden');document.querySelectorAll('.nav-btn').forEach(btn=>btn.classList.remove('active'));if(event&&event.target)event.target.classList.add('active');}
+
+    function showSoldierLogin(){const code=prompt('🔑 أدخل رمزك السري:');if(!code)return;const soldier=soldiers.find(s=>s.code===code);if(!soldier){alert('❌ الرمز السري غير صحيح! يرجى التواصل مع القائد.');return;}activeSoldierSession=soldier;renderSoldierDashboard(soldier);}
+
+    function markNotificationRead(notificationId) {
+        NOTIFICATIONS.markAsRead(notificationId);
+        if (activeSoldierSession) {
+            renderSoldierDashboard(activeSoldierSession);
+        }
+    }
+
+    // ====== عرض لوحة العسكري مع التنبيهات ======
+    function renderSoldierDashboard(soldier){
+        const notifications = NOTIFICATIONS.getSoldierNotifications(soldier.id);
+        
+        let notificationsHtml = '';
+        if (notifications.length > 0) {
+            notificationsHtml = `
+                <div style="margin-bottom: 20px;">
+                    ${notifications.map(n => {
+                        const typeClass = n.type === 'celebration' ? 'celebration' : (n.type || 'info');
+                        const icons = {
+                            success: 'fa-check-circle',
+                            warning: 'fa-exclamation-triangle',
+                            info: 'fa-info-circle',
+                            danger: 'fa-times-circle',
+                            celebration: 'fa-crown'
+                        };
+                        const colors = {
+                            success: '#34d399',
+                            warning: '#fbbf24',
+                            info: '#3b82f6',
+                            danger: '#ef4444',
+                            celebration: '#ffd700'
+                        };
+                        return `
+                            <div class="notification-banner ${typeClass}" style="border-color: ${colors[n.type] || '#3b82f6'};">
+                                <div class="icon" style="color: ${colors[n.type] || '#3b82f6'};">
+                                    <i class="fas ${icons[n.type] || 'fa-bell'}"></i>
+                                </div>
+                                <div class="content">
+                                    <div class="title">${n.title}</div>
+                                    <div class="message">${n.message}</div>
+                                    <div class="time">${new Date(n.timestamp).toLocaleString('ar')}</div>
+                                </div>
+                                <button class="close-btn" onclick="markNotificationRead(${n.id})">
+                                    <i class="fas fa-check"></i> تم
+                                </button>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+        
+        const soldierMissions = missions.filter(m => m.soldierId === soldier.id);
+        const completed = soldierMissions.filter(m => m.status === 'completed').length;
+        const total = soldierMissions.length;
+        const allCompleted = total > 0 && completed === total;
+        const week = getWeekNumber();
+        const thisWeekEval = evaluations.find(e => e.officerId === soldier.id && e.week === week);
+        
+        let evalHtml = '';
+        if (thisWeekEval) {
+            const totalPoints = thisWeekEval.totalPoints;
+            const criteriaDetails = Object.entries(thisWeekEval.criteria).map(([key,c]) => 
+                `<span><i class="fas fa-circle" style="color:#ff4444;font-size:0.5rem;"></i> ${c.label}: ${c.value}</span>`
+            ).join('');
+            evalHtml = `
+                <div style="background:rgba(255,255,255,0.03);border-radius:16px;padding:15px 20px;margin-top:10px;border:1px solid rgba(255,255,255,0.05);">
+                    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+                        <span style="color:#ff8888;font-weight:600;"><i class="fas fa-clipboard-check"></i> تقييم هذا الأسبوع</span>
+                        <span style="color:#ffd700;font-weight:700;font-size:1.2rem;">${totalPoints} نقطة</span>
+                    </div>
+                    <div style="display:flex;gap:15px;flex-wrap:wrap;margin-top:8px;font-size:0.8rem;color:rgba(255,255,255,0.4);">
+                        ${criteriaDetails}
+                    </div>
+                </div>
+            `;
+        } else {
+            evalHtml = `
+                <div style="background:rgba(255,255,255,0.02);border-radius:16px;padding:15px 20px;margin-top:10px;border:1px dashed rgba(255,255,255,0.05);text-align:center;color:rgba(255,255,255,0.2);">
+                    <i class="fas fa-clipboard-list" style="display:block;font-size:1.2rem;margin-bottom:5px;opacity:0.5;"></i>
+                    لا يوجد تقييم لهذا الأسبوع
+                </div>
+            `;
+        }
+        
+        let completionHtml = '';
+        if (allCompleted) {
+            completionHtml = `
+                <div class="completion-message">
+                    <span class="icon">🎖️</span>
+                    <h3>تهانينا! 🎉</h3>
+                    <p>لقد أكملت جميع مهامك بنجاح! أنت جاهز للترقية.</p>
+                    <p style="margin-top:5px;font-size:0.9rem;color:#34d399;">✅ مكتمل ${completed}/${total}</p>
+                </div>
+            `;
+        }
+        
+        let missionsHtml = '';
+        if (soldierMissions.length === 0) {
+            missionsHtml = '<p style="color:rgba(255,255,255,0.2);text-align:center;padding:20px;"><i class="fas fa-inbox" style="display:block;font-size:2rem;margin-bottom:10px;opacity:0.5;"></i>لا توجد مهام</p>';
+        } else {
+            soldierMissions.forEach(m => {
+                let photosHtml = '';
+                if (m.photos && m.photos.length > 0) {
+                    photosHtml = `<div class="photos-grid">`;
+                    m.photos.forEach((photo, idx) => {
+                        const reactions = photo.reactions || { like: 0, dislike: 0 };
+                        photosHtml += `
+                            <div class="photo-item">
+                                <img src="${photo.data}" alt="صورة ${idx+1}" onclick="openLightbox('${photo.data}')">
+                                <div class="reactions" style="pointer-events:none;opacity:0.8;">
+                                    <span class="reaction-like">✅ <span class="count">${reactions.like || 0}</span></span>
+                                    <span class="reaction-dislike">❌ <span class="count">${reactions.dislike || 0}</span></span>
+                                </div>
+                                <button class="remove-photo-btn" onclick="removeMissionPhoto(${m.id},${idx})">×</button>
+                            </div>
+                        `;
+                    });
+                    photosHtml += `</div>`;
+                }
+                
+                let uploadHtml = '';
+                if (m.status === 'pending') {
+                    uploadHtml = `
+                        <div class="photo-upload-area">
+                            <input type="file" id="photo-input-${m.id}" accept="image/*">
+                            <button class="small-btn complete-btn" onclick="uploadMissionPhoto(${m.id})">
+                                <i class="fas fa-upload"></i> رفع صورة
+                            </button>
+                            <span id="upload-status-${m.id}" class="upload-status"></span>
+                        </div>
+                    `;
+                }
+                
+                missionsHtml += `
+                    <div class="mission-item" style="flex-direction:column;align-items:stretch;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;width:100%;">
+                            <div>
+                                <div class="mission-title"><i class="fas fa-file-alt"></i> ${m.task}</div>
+                                <div class="mission-meta"><i class="fas fa-calendar-alt"></i> ${m.dueDate}</div>
+                            </div>
+                            <div class="mission-status">
+                                <span class="${m.status === 'completed' ? 'status-completed' : 'status-pending'}">
+                                    ${m.status === 'completed' ? 'مكتمل' : 'قيد الانتظار'}
+                                </span>
+                            </div>
+                        </div>
+                        ${photosHtml}
+                        ${uploadHtml}
+                    </div>
+                `;
+            });
+        }
+        
+        const loginPageHtml = `
+            <div class="container" style="max-width:700px;margin:auto;">
+                <div class="card" style="text-align:center;">
+                    <h1 style="color:white;font-size:1.8rem;margin-bottom:5px;font-weight:800;">
+                        <i class="fas fa-star" style="color:#ffd700;"></i> مرحباً ${soldier.name}
+                    </h1>
+                    <p style="color:rgba(255,255,255,0.4);">
+                        <i class="fas fa-star" style="color:#ff4444;"></i> الرتبة: ${soldier.rank}
+                    </p>
+                    <div class="code-box" style="background:rgba(255,68,68,0.06);padding:15px;border-radius:14px;font-family:monospace;font-size:20px;color:#ff8888;margin:15px 0;border:1px solid rgba(255,68,68,0.08);">
+                        <i class="fas fa-key"></i> رمزك السري: <strong>${soldier.code}</strong>
+                    </div>
+                    
+                    ${notificationsHtml}
+                    
+                    ${evalHtml}
+                    ${completionHtml}
+                </div>
+                <div class="card">
+                    <h2 style="color:#ff8888;margin-bottom:20px;text-align:right;border-right:3px solid #ff4444;padding-right:15px;">
+                        <i class="fas fa-tasks"></i> مهامي
+                    </h2>
+                    ${missionsHtml}
+                </div>
+                <div class="card" style="text-align:center;">
+                    <button onclick="window.location.reload()" style="background:rgba(255,255,255,0.03);color:rgba(255,255,255,0.4);">
+                        <i class="fas fa-arrow-left"></i> العودة / تسجيل الخروج
+                    </button>
+                </div>
+            </div>
+        `;
+        
+        document.getElementById('main-app').innerHTML = loginPageHtml;
+        document.getElementById('soldier-login-btn').classList.add('hidden');
+    }
+
+    // بدء تشغيل النظام
+    initData();
+</script>
+</body>
+</html>
